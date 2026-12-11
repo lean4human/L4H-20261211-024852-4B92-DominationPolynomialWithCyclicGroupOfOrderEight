@@ -24,6 +24,30 @@
           "value": "在连通图支配多项式的伽罗瓦群实现问题中，原作者指出，八阶循环群是阶数最小的未决偶数阶群之一。本题单独提出该群的实现问题。"
         }
       },
+      "review": {
+        "boundary_cases": "The full vertex set contributes the leading term. The empty graph is excluded by connectedness and would give a constant polynomial, and a one-vertex graph has a trivial splitting field. Rational linear factors do not change the splitting field.",
+        "correspondence": {
+          "conclusion": "The entire domination polynomial of the selected graph has a splitting-field Galois group over the rational numbers that is cyclic of order eight.",
+          "correspondence": "The powerset sum computes the usual coefficient counts. Connectedness and the two Galois group properties are conjoined for the same graph under the existential quantifiers.",
+          "definitions": "Section 4 defines dominating sets by neighbors for all outside vertices and counts them by size. Section 1 defines the Galois group over the rational numbers through the splitting field.",
+          "hypotheses": "The witness ranges over finite connected undirected simple graphs, as in Question 5 and the graph convention of Section 4. A finite labeling gives the vertex type Fin n.",
+          "reviewer": "site-review-7h8PZkASFWqjaJ2q2TneGr0_qQiUWsKoh2h-ooGkxpA",
+          "scope": "Question 5 separately asks about each named group for each graph polynomial. The cyclic domination realization is the one recorded in this target.",
+          "source_statement": "The second sentence of Question 5 in Section 6, page 17, asks for connected domination realizations of the two named groups. This target takes the stated cyclic group of order eight."
+        },
+        "dependencies": "The source definitions are in Sections 1 and 4, and the question and its open status appear in Section 6. The Lean statement imports Mathlib for graphs, finite sets, polynomials, splitting fields and cyclic groups.",
+        "domains": "The vertex count is a natural number and there is no upper bound. The graph is simple and connected, the sum is a rational polynomial, and all Galois automorphisms fix the rationals.",
+        "evidence": {
+          "audit_sha256": "a0cefa7f7b64eb8ff18a5a4afe1ebc3e6bc7e77f0d8d3cc94ed59319831bd90c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4e7808f72f3335cb55aa4f9a9cf61070b289b6a5ba3997fc9a59ed1d0cd1a416"
+        },
+        "nonvacuity": "Connected finite simple graphs are available and their nonzero domination polynomials have well-defined finite splitting fields. Order eight and cyclicity are substantive requirements on the witness.",
+        "preparer": "site-publication-5972d609f79ea7edea008f415cdb4bad84d2708c",
+        "reviewer": "site-review-7h8PZkASFWqjaJ2q2TneGr0_qQiUWsKoh2h-ooGkxpA",
+        "source_sha256": "8feaca37428568f3a357d4b83c3413dac24aa7b2a290e6ef4595d274ecc27cba",
+        "target_digest": "16a28c21f556722820cc6e7fa670d739807ac8ade7948eaed2ac1100c72a8edc"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "5972d609f79ea7edea008f415cdb4bad84d2708c",
         "sha256": "8feaca37428568f3a357d4b83c3413dac24aa7b2a290e6ef4595d274ecc27cba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "16a28c21f556722820cc6e7fa670d739807ac8ade7948eaed2ac1100c72a8edc"
     }
   }
