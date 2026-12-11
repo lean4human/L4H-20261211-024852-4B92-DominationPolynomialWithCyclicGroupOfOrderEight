@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "There is no upper bound on the vertex count. The empty graph does not meet the connectivity requirement, and its domination polynomial is constant anyway.",
+      "clause": "finite-connected-simple-graph",
+      "conclusion": "The target asserts that a graph with all the listed properties exists. A disproof would rule out every candidate graph.",
+      "definitions": "SimpleGraph represents undirected adjacency with no loops, and Fin n represents a finite vertex set of exactly n elements.",
+      "dependencies": "The graph domain and connectivity come from Mathlib SimpleGraph and the finite labeling comes from Fin.",
+      "hypotheses": "Connectedness is a required property of the chosen graph in the final conjunction. Question 5 expressly restricts the graph to connected graphs.",
+      "nonvacuity": "Connected finite simple graphs exist, including the one-vertex graph. The existence of one with the specified Galois group is the mathematical question.",
+      "quantifiers": "The proposition chooses one natural number of vertices and one simple graph on that vertex set. A labeling transports any finite simple graph to this form.",
+      "scope_and_credit": "Cosme-Álvarez and Zenteno ask for connected graphs in both sentences of Question 5 on page 17. Section 4 specifies finite simple graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set satisfies the test because its complement is empty. The empty subset cannot dominate a nonempty graph.",
+      "clause": "dominating-vertex-subset",
+      "conclusion": "A subset satisfying the test contributes the monomial for its size, with a zero contribution for a subset that fails the test.",
+      "definitions": "Section 4 defines domination by adjacency from the complement to the subset. Finset membership and graph adjacency express this condition directly.",
+      "dependencies": "The conditional uses classical decidability for the finite-vertex predicate and uses Mathlib graph adjacency for the neighbor relation.",
+      "hypotheses": "The chosen subset belongs to the powerset of the whole vertex set. The test applies only to vertices outside that subset.",
+      "nonvacuity": "Every graph in the target has a dominating subset, since the whole vertex set supplies one. The summation therefore always has a monomial term.",
+      "quantifiers": "For each vertex outside the chosen subset there must be some adjacent vertex inside it. Different outside vertices can have different neighbors.",
+      "scope_and_credit": "The neighbor condition is the definition on page 9 of the original authors’ paper and is part of the ordinary domination polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set gives the top term with coefficient one. Retaining the power of the variable allowed to be omitted on page 9 introduces no extension of the base field.",
+      "clause": "entire-domination-polynomial",
+      "conclusion": "The local polynomial D is the entire domination polynomial and is the polynomial used in both final Galois group conditions.",
+      "definitions": "Grouping the monomials by subset cardinality gives the coefficients in Section 4. The term at each exponent counts all dominating sets of that size.",
+      "dependencies": "The finite powerset and sum come from Mathlib Finset. Polynomial.X and the rational polynomial ring provide the monomials.",
+      "hypotheses": "The polynomial has rational coefficients obtained by counting finite sets, with multiplicity one for every subset before grouping.",
+      "nonvacuity": "The top monomial makes the polynomial nonzero for every graph. A one-vertex graph gives the variable itself.",
+      "quantifiers": "The powerset enumerates every vertex subset exactly once. Each qualifying subset contributes once, with exponent equal to its own cardinality.",
+      "scope_and_credit": "Section 4 on page 9 defines the count by degree. Question 5 applies this graph polynomial to the realization question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rational roots add no elements to the base field, and repeated roots add no extra field generators. This justifies keeping the rational linear factors.",
+      "clause": "galois-group-over-the-rationals",
+      "conclusion": "The group cardinality and cyclicity are taken for the splitting field of the entire domination polynomial over the rational numbers.",
+      "definitions": "Polynomial.Gal is the group of base-field algebra automorphisms of the splitting field of the rational polynomial D.",
+      "dependencies": "Mathlib supplies the splitting field and Polynomial.Gal. The characterization uses their ordinary meanings over the rational field.",
+      "hypotheses": "The base field is the rational numbers because D is declared as a rational polynomial. Both requested group properties concern this same field extension.",
+      "nonvacuity": "The nonzero rational polynomial has a finite splitting extension. Its group is a finite group whose order is tested by natural cardinality.",
+      "quantifiers": "The graph chosen by the existential determines one polynomial and its splitting field. No second polynomial or separate field is chosen by the proposition.",
+      "scope_and_credit": "Section 1, page 1, defines the Galois group of a polynomial over the rationals. This definition governs the second sentence of Question 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cardinality excludes trivial groups, and cyclicity distinguishes this group from the quaternion group named in the same question.",
+      "clause": "cyclic-group-of-order-eight",
+      "conclusion": "An affirmative answer proves the stated existence. A negative answer proves the negation of that same existential proposition.",
+      "definitions": "A cyclic group of cardinality eight is abstractly isomorphic to the additive group of integers modulo eight, and the converse holds.",
+      "dependencies": "Nat.card expresses finite order and IsCyclic expresses group generation by one element. The cyclic group classification gives the stated isomorphism type.",
+      "hypotheses": "The proposition requires the Galois group both to have order eight and to be cyclic. The conjunction specifies the particular group asked for.",
+      "nonvacuity": "A connected one-vertex graph has a rational linear domination polynomial and a trivial group, so it does not witness the prescribed group order.",
+      "quantifiers": "The existential chooses a single graph satisfying connectivity, group order eight and cyclicity at once. Both group constraints refer to its own polynomial.",
+      "scope_and_credit": "The second sentence of Question 5 on page 17 includes the cyclic group of order eight through the antecedent in its first sentence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4e7808f72f3335cb55aa4f9a9cf61070b289b6a5ba3997fc9a59ed1d0cd1a416",
+  "repository": "lean4human/L4H-20261211-024852-4B92-DominationPolynomialWithCyclicGroupOfOrderEight",
+  "reviewer_operation": "site-review-7h8PZkASFWqjaJ2q2TneGr0_qQiUWsKoh2h-ooGkxpA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen reading and Lean declaration include the finite connected simple graph witness, the outside-neighbor rule, the whole domination polynomial, the rational splitting field, and the cyclic Galois group of order eight. The second sentence of Question 5 in Section 6 supplies this existence question through the first sentence’s named groups. The other group and graph polynomial give separate existence questions. The target preserves the positive existential proposition that admission allows a contributor to prove or negate.",
+  "source_digest": "8feaca37428568f3a357d4b83c3413dac24aa7b2a290e6ef4595d274ecc27cba",
+  "target_id": "proposition"
+}

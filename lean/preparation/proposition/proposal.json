@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite connected simple graph $G$ such that the Galois group over $\\mathbb{Q}$ of its entire domination polynomial $D(G,x)$ is isomorphic to the cyclic group $C_8=\\mathbb{Z}/8\\mathbb{Z}$?",
+      "id": "finite-connected-simple-graph",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $G=(V,E)$, a subset $S\\subseteq V$ is dominating if every vertex of $V\\setminus S$ has a neighbor in $S$.",
+      "id": "dominating-vertex-subset",
+      "lean_fragment": "if (∀ v : Fin n, v ∉ S → ∃ u ∈ S, G.Adj v u) then",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The domination polynomial is\n$$D(G,x)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ is dominating}}}x^{|S|}.$$",
+      "id": "entire-domination-polynomial",
+      "lean_fragment": "let D : Polynomial ℚ :=\n        ((Finset.univ : Finset (Fin n)).powerset).sum (fun S =>\n          if (∀ v : Fin n, v ∉ S → ∃ u ∈ S, G.Adj v u) then\n            Polynomial.X ^ S.card\n          else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its Galois group is $\\operatorname{Gal}(L/\\mathbb{Q})$, where $L$ is the splitting field over $\\mathbb{Q}$ of $D(G,x)$.",
+      "id": "galois-group-over-the-rationals",
+      "lean_fragment": "Nat.card D.Gal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite connected simple graph $G$ such that the Galois group over $\\mathbb{Q}$ of its entire domination polynomial $D(G,x)$ is isomorphic to the cyclic group $C_8=\\mathbb{Z}/8\\mathbb{Z}$?",
+      "id": "cyclic-group-of-order-eight",
+      "lean_fragment": "G.Connected ∧ Nat.card D.Gal = 8 ∧ IsCyclic D.Gal",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5972d609f79ea7edea008f415cdb4bad84d2708c",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the existence of a finite connected simple graph whose entire domination polynomial has a cyclic splitting-field Galois group of order eight over the rational numbers. It counts dominating sets by their sizes.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno pose this case in the second sentence of Question 5 of their 2026 preprint On the inverse Galois problem for domination polynomials, Section 6, page 17.",
+      "motivation": "The cyclic group of order eight is one of the smallest even-order groups left open in the paper’s comparison of Galois groups of graph polynomials. Its realization by a connected graph’s domination polynomial is a specific case of the inverse Galois problem for these polynomials.",
+      "statement": "Does there exist a finite connected simple graph $G$ such that the Galois group over $\\mathbb{Q}$ of its entire domination polynomial $D(G,x)$ is isomorphic to the cyclic group $C_8=\\mathbb{Z}/8\\mathbb{Z}$?",
+      "title": "A cyclic Galois group of order eight for a connected graph’s domination polynomial"
+    },
+    "zh": {
+      "contribution": "形式化目标询问是否存在有限连通简单图，使整个支配多项式在有理数域上的分裂域伽罗瓦群是八阶循环群。该多项式按大小逐一计数支配集。",
+      "credit": "José Luis Cosme-Álvarez 和 Adrián Zenteno 在 2026 年预印本《On the inverse Galois problem for domination polynomials》第六节第 17 页第五问的第二句提出这一情形。",
+      "motivation": "在原论文比较的图多项式伽罗瓦群中，八阶循环群是阶数最小的未决偶数阶群之一。这个子问考察连通图的支配多项式能否实现该群。",
+      "statement": "是否存在有限连通简单图 $G$，使其整个支配多项式 $D(G,x)$ 在 $\\mathbb{Q}$ 上的伽罗瓦群同构于八阶循环群 $C_8=\\mathbb{Z}/8\\mathbb{Z}$？",
+      "title": "连通图的支配多项式能否具有八阶循环伽罗瓦群"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-024852-4B92-DominationPolynomialWithCyclicGroupOfOrderEight",
+  "review_scope": {
+    "boundary_cases": "The full vertex set contributes the leading term. The empty graph is excluded by connectedness and would give a constant polynomial, and a one-vertex graph has a trivial splitting field. Rational linear factors do not change the splitting field.",
+    "correspondence": {
+      "conclusion": "The entire domination polynomial of the selected graph has a splitting-field Galois group over the rational numbers that is cyclic of order eight.",
+      "correspondence": "The powerset sum computes the usual coefficient counts. Connectedness and the two Galois group properties are conjoined for the same graph under the existential quantifiers.",
+      "definitions": "Section 4 defines dominating sets by neighbors for all outside vertices and counts them by size. Section 1 defines the Galois group over the rational numbers through the splitting field.",
+      "hypotheses": "The witness ranges over finite connected undirected simple graphs, as in Question 5 and the graph convention of Section 4. A finite labeling gives the vertex type Fin n.",
+      "reviewer": "site-review-7h8PZkASFWqjaJ2q2TneGr0_qQiUWsKoh2h-ooGkxpA",
+      "scope": "Question 5 separately asks about each named group for each graph polynomial. The cyclic domination realization is the one recorded in this target.",
+      "source_statement": "The second sentence of Question 5 in Section 6, page 17, asks for connected domination realizations of the two named groups. This target takes the stated cyclic group of order eight."
+    },
+    "dependencies": "The source definitions are in Sections 1 and 4, and the question and its open status appear in Section 6. The Lean statement imports Mathlib for graphs, finite sets, polynomials, splitting fields and cyclic groups.",
+    "domains": "The vertex count is a natural number and there is no upper bound. The graph is simple and connected, the sum is a rational polynomial, and all Galois automorphisms fix the rationals.",
+    "nonvacuity": "Connected finite simple graphs are available and their nonzero domination polynomials have well-defined finite splitting fields. Order eight and cyclicity are substantive requirements on the witness.",
+    "preparer": "site-publication-5972d609f79ea7edea008f415cdb4bad84d2708c",
+    "reviewer": "site-review-7h8PZkASFWqjaJ2q2TneGr0_qQiUWsKoh2h-ooGkxpA",
+    "source_sha256": "8feaca37428568f3a357d4b83c3413dac24aa7b2a290e6ef4595d274ecc27cba",
+    "target_digest": "16a28c21f556722820cc6e7fa670d739807ac8ade7948eaed2ac1100c72a8edc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "Section 6, Question 5, page 17, the cyclic group of order eight in the domination polynomial question",
+    "path": "README.md",
+    "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno posed this case in Question 5 of their preprint on the inverse Galois problem for domination polynomials.",
+    "revision": "5972d609f79ea7edea008f415cdb4bad84d2708c",
+    "sha256": "8feaca37428568f3a357d4b83c3413dac24aa7b2a290e6ef4595d274ecc27cba"
+  },
+  "source_digest": "8feaca37428568f3a357d4b83c3413dac24aa7b2a290e6ef4595d274ecc27cba",
+  "sources": {
+    "README.md": {
+      "sha256": "8feaca37428568f3a357d4b83c3413dac24aa7b2a290e6ef4595d274ecc27cba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n      let D : Polynomial ℚ :=\n        ((Finset.univ : Finset (Fin n)).powerset).sum (fun S =>\n          if (∀ v : Fin n, v ∉ S → ∃ u ∈ S, G.Adj v u) then\n            Polynomial.X ^ S.card\n          else 0)\n      G.Connected ∧ Nat.card D.Gal = 8 ∧ IsCyclic D.Gal\n",
+    "state": "preparing",
+    "target_digest": "16a28c21f556722820cc6e7fa670d739807ac8ade7948eaed2ac1100c72a8edc"
+  },
+  "target_id": "proposition"
+}
