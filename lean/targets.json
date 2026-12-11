@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-024852-4B92-DominationPolynomialWithCyclicGroupOfOrderEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite connected simple graph $G$ such that the Galois group over $\\mathbb{Q}$ of its entire domination polynomial $D(G,x)$ is isomorphic to the cyclic group $C_8=\\mathbb{Z}/8\\mathbb{Z}$?",
+          "title": "A cyclic Galois group of order eight for a connected graph’s domination polynomial",
+          "value": "The authors identify the cyclic group of order eight as one of the first unresolved even-order cases for domination polynomials of connected graphs. This question isolates that realization problem."
+        },
+        "zh": {
+          "statement": "是否存在有限连通简单图 $G$，使其整个支配多项式 $D(G,x)$ 在 $\\mathbb{Q}$ 上的伽罗瓦群同构于八阶循环群 $C_8=\\mathbb{Z}/8\\mathbb{Z}$？",
+          "title": "连通图的支配多项式能否具有八阶循环伽罗瓦群",
+          "value": "在连通图支配多项式的伽罗瓦群实现问题中，原作者指出，八阶循环群是阶数最小的未决偶数阶群之一。本题单独提出该群的实现问题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "Section 6, Question 5, page 17, the cyclic group of order eight in the domination polynomial question",
+        "path": "README.md",
+        "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno posed this case in Question 5 of their preprint on the inverse Galois problem for domination polynomials.",
+        "revision": "5972d609f79ea7edea008f415cdb4bad84d2708c",
+        "sha256": "8feaca37428568f3a357d4b83c3413dac24aa7b2a290e6ef4595d274ecc27cba"
+      },
+      "state": "preparing",
+      "target_digest": "16a28c21f556722820cc6e7fa670d739807ac8ade7948eaed2ac1100c72a8edc"
+    }
+  }
 }
